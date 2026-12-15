@@ -19,6 +19,9 @@
     var newOrders = TheArqamSchools.Web.Data.BookOrderRepository.ByStatus("new", 30).Where(o => o.PendingPayments == 0).ToList();
     var toPack = TheArqamSchools.Web.Data.BookOrderRepository.ByStatus("checked", 30);
     var ready = TheArqamSchools.Web.Data.BookOrderRepository.ByStatus("packed", 30);
+    // Return requests on Today (owner, 15 December 2026): new requests first, then approved ones whose books are still to come.
+    var openReturns = TheArqamSchools.Web.Data.BookReturnRequestRepository.List("requested")
+        .Concat(TheArqamSchools.Web.Data.BookReturnRequestRepository.List("approved")).Take(30).ToList();
     var pk = TimeSpan.FromHours(5);
     var inv = System.Globalization.CultureInfo.InvariantCulture;
 }
@@ -26,11 +29,11 @@
     <a class="admin-queue@(td.PaymentsToCheck > 0 ? " is-hot" : "")" href="#sent"><strong>@td.PaymentsToCheck</strong>Payments to check</a>
     <a class="admin-queue" href="#topack"><strong>@toPack.Count</strong>To pack</a>
     <a class="admin-queue" href="#ready"><strong>@ready.Count</strong>Ready to collect / deliver</a>
+    <a class="admin-queue@(td.ReturnRequests > 0 ? " is-hot" : "")" href="#returns"><strong>@(td.ReturnRequests + td.ReturnsToReceive)</strong>Return requests</a>
     <a class="admin-queue" href="/admin/books/messages"><strong>@td.MessagesToSend</strong>Messages to send</a>
 </div>
 <p class="admin-queue-more">
     <a href="/admin/books/orders?view=new">@td.NewOrders new @(td.NewOrders == 1 ? "order" : "orders")</a> &middot;
-    <a href="/admin/books/return-requests">@(td.ReturnRequests + td.ReturnsToReceive) return @(td.ReturnRequests + td.ReturnsToReceive == 1 ? "request" : "requests")</a> &middot;
     <a href="/admin/books/customer-accounts">@td.RefundsPending @(td.RefundsPending == 1 ? "refund" : "refunds") to pay back</a> &middot;
     <a href="/admin/books/reports?kind=aging">@td.OverdueCustomers overdue @(td.OverdueCustomers == 1 ? "customer" : "customers")</a>
 </p>
@@ -44,6 +47,20 @@
         {
             @Html.Partial("~/Views/Admin/Books/_SentPayment.cshtml", sp, new ViewDataDictionary { { "CanPay", canPay }, { "Back", "home" } })
         }
+    </section>
+}
+@if (openReturns.Count > 0)
+{
+    <section class="admin-card" id="returns" aria-labelledby="returns-h">
+        <h2 id="returns-h">Return requests <span class="admin-count">@(td.ReturnRequests + td.ReturnsToReceive)</span></h2>
+        <p class="admin-muted">New requests need your answer; approved ones wait for the books to arrive. Open a request to approve, reject or receive the books.</p>
+        <ul class="admin-list">
+            @foreach (var r in openReturns)
+            {
+                <li class="admin-list-item"><a class="admin-list-link" href="/admin/books/return-requests/@r.ReturnNo"><span class="admin-list-main"><strong>@r.Label &ndash; @r.CustomerName</strong> <span class="admin-status@(r.Status == "requested" ? " admin-status--new" : "")">@(r.Status == "requested" ? "New" : "Books to come")</span></span><span class="admin-list-meta">@r.CreatedAt.ToOffset(pk).ToString("d MMM yyyy", inv) &middot; @r.Lines.Sum(l => l.Quantity) @(r.Lines.Sum(l => l.Quantity) == 1 ? "book" : "books") &middot; @(r.Choice == "refund" ? "Pay back" : "Keep as credit")</span></a></li>
+            }
+        </ul>
+        @if (td.ReturnRequests + td.ReturnsToReceive > openReturns.Count) { <p><a href="/admin/books/return-requests">See all return requests</a></p> }
     </section>
 }
 @Html.Partial("~/Views/Admin/Books/_WorkList.cshtml", toPack, new ViewDataDictionary { { "Id", "topack" }, { "Title", "To pack" }, { "Empty", "Nothing to pack." }, { "Act", "pack" }, { "CanOrders", canOrders } })

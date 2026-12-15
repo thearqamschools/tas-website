@@ -39,6 +39,7 @@
         @if (Request.QueryString["cash"] == "true") { <div class="alert alert-success" role="status" tabindex="-1" data-focus>@Icons.Svg("check-circle", 22)<p>Please pay @BookFormat.Money(Math.Max(0m, toSend)) in cash at the office or when your books are delivered.</p></div> }
         @if (!string.IsNullOrEmpty(error)) { <div class="alert alert-error" role="alert" tabindex="-1" data-focus><p>@error</p></div> }
 
+        @Html.Partial("~/Views/Books/_Credit.cshtml", customer)
         <div class="books-due-box@(owed > 0 ? " is-due" : " is-ok")">
             <p class="books-due-label">Still to pay</p>
             <p class="books-due-value">@BookFormat.Money(Math.Max(0m, owed))</p>

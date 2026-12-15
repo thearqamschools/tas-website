@@ -154,11 +154,12 @@ namespace TheArqamSchools.Web.Controllers
                 }
             }
             long no;
-            try { no = BookRepository.PlaceOrder(customer.Id, quantities, fulfilment, true, null); }
+            try { no = BookRepository.PlaceOrder(customer.Id, quantities, fulfilment, true, paid != "later", null); }
             catch (BookOrderException ex)
             {
                 if (path != null) ReceiptStore.Delete(path);
-                return FormView(customer, null, quantities, fulfilment, new[] { ex.Message }, "form");
+                // "Pay later" above the credit limit: show the payment step, so the customer can pay with the order.
+                return FormView(customer, null, quantities, fulfilment, new[] { ex.Message }, paid == "later" ? "payment" : "form");
             }
             catch { if (path != null) ReceiptStore.Delete(path); throw; }
             if (paid == "bank")

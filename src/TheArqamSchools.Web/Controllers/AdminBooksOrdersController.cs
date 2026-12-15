@@ -311,7 +311,7 @@ namespace TheArqamSchools.Web.Controllers
             if (errors.Count > 0) return OfficeFormView(c, null, qty, fulfilment, errors);
             try
             {
-                var no = BookRepository.PlaceOrder(c.Id, qty, fulfilment, false, AdminAuth.Current(HttpContext).Id);
+                var no = BookRepository.PlaceOrder(c.Id, qty, fulfilment, false, false, AdminAuth.Current(HttpContext).Id);
                 return Redirect("/admin/books/orders/" + no.ToString(CultureInfo.InvariantCulture) + "?notice=placed");
             }
             catch (BookOrderException ex) { return OfficeFormView(c, null, qty, fulfilment, new[] { ex.Message }); }
