@@ -320,7 +320,8 @@ namespace TheArqamSchools.Web.Data
                 // Credit limit fix (owner, 15 December 2026): the limit only stops a customer's "pay later" order. An order
                 // placed together with a payment (bank receipt or cash), or by the office, is not stopped, so a limit of
                 // Rs. 0 now means "pay with every order" instead of blocking every order.
-                if (byCustomer && !payingNow) CheckCreditLimit(db, tx, customer, subtotal, 0m);
+                // Credit that pays the whole order leaves nothing to pay, so that is not "pay later" either.
+                if (byCustomer && !payingNow && subtotal > customer.Credit) CheckCreditLimit(db, tx, customer, subtotal, 0m);
 
                 var orderNo = db.ExecuteScalar<long>("SELECT NEXT VALUE FOR dbo.book_order_no_seq", null, tx);
                 var orderId = db.ExecuteScalar<Guid>(@"

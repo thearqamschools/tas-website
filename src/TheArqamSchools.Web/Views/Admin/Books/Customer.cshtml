@@ -44,7 +44,7 @@
             <div class="admin-field">
                 <label for="CreditLimit">Credit limit, Rs. (optional)</label>
                 <input type="text" inputmode="decimal" id="CreditLimit" name="CreditLimit" value="@(Model.CreditLimit.HasValue ? Model.CreditLimit.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) : "")" aria-describedby="CreditLimit-hint CreditLimit-error" @ro />
-                <p class="admin-hint" id="CreditLimit-hint">The most this customer may owe at one time on orders they place with The most this customer may owe at one time. A new order above it is refused until they pay. Empty = no limit.ldquo;pay laterThe most this customer may owe at one time. A new order above it is refused until they pay. Empty = no limit.rdquo;. Orders placed with a payment (bank or cash), and orders placed by the office, are not stopped. 0 = the customer pays with every order. Empty = no limit.</p>
+                <p class="admin-hint" id="CreditLimit-hint">The most this customer may owe at one time on orders they place with &ldquo;pay later&rdquo;. Orders placed with a payment (bank or cash), and orders placed by the office, are not stopped. 0 = the customer pays with every order. Empty = no limit.</p>
                 @Html.ValidationMessage("CreditLimit", null, new { id = "CreditLimit-error", @class = "admin-field-error" })
             </div>
             <div class="admin-field">
