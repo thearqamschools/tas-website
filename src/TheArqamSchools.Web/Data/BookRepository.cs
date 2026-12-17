@@ -296,7 +296,7 @@ namespace TheArqamSchools.Web.Data
         /// Places a new order. Quantities above zero only; each book must be active and have enough stock.
         /// Customer credit is used automatically. Returns the order number.
         /// </summary>
-        public static long PlaceOrder(Guid customerId, IDictionary<Guid, int> quantities, string fulfilment, bool byCustomer, Guid? actorId)
+        public static long PlaceOrder(Guid customerId, IDictionary<Guid, int> quantities, string fulfilment, bool byCustomer, bool payingNow, Guid? actorId)
         {
             var wanted = Clean(quantities);
             if (wanted.Count == 0) throw new BookOrderException("Please choose at least one book.");
@@ -317,7 +317,11 @@ namespace TheArqamSchools.Web.Data
                 CheckStock(items, wanted, null);
                 var subtotal = wanted.Sum(w => items[w.Key].SalePrice * w.Value);
                 var credit = Math.Min(customer.Credit, subtotal);
-                CheckCreditLimit(db, tx, customer, subtotal, 0m);
+                // Credit limit fix (owner, 15 December 2026): the limit only stops a customer's "pay later" order. An order
+                // placed together with a payment (bank receipt or cash), or by the office, is not stopped, so a limit of
+                // Rs. 0 now means "pay with every order" instead of blocking every order.
+                // Credit that pays the whole order leaves nothing to pay, so that is not "pay later" either.
+                if (byCustomer && !payingNow && subtotal > customer.Credit) CheckCreditLimit(db, tx, customer, subtotal, 0m);
 
                 var orderNo = db.ExecuteScalar<long>("SELECT NEXT VALUE FOR dbo.book_order_no_seq", null, tx);
                 var orderId = db.ExecuteScalar<Guid>(@"
@@ -354,8 +358,8 @@ namespace TheArqamSchools.Web.Data
             var owed = db.ExecuteScalar<decimal>(@"SELECT COALESCE(SUM(subtotal - returned_total - discount_total - credit_applied - paid_total + refunded_total), 0)
                                                    FROM dbo.book_orders WHERE customer_id = @Id AND status <> N'cancelled'", new { customer.Id }, tx) - customer.Credit;
             if (owed - alreadyCounted + adding > customer.CreditLimit.Value)
-                throw new BookOrderException("This order would take the amount owed above the credit limit of " + BookFormat.Money(customer.CreditLimit.Value)
-                    + " (owed now: " + BookFormat.Money(Math.Max(0m, owed)) + "). Please pay first or contact the office.");
+                throw new BookOrderException("To place this order without paying now would take the amount owed above your credit limit of " + BookFormat.Money(customer.CreditLimit.Value)
+                    + " (owed now: " + BookFormat.Money(Math.Max(0m, owed)) + "). Please pay with the order (bank or cash), or contact the office.");
         }
 
         /// <summary>
@@ -440,7 +444,9 @@ namespace TheArqamSchools.Web.Data
                 // Credit: give back what this order used, then use it again on the new total.
                 var available = customer.Credit + o.CreditApplied;
                 var credit = Math.Min(available, newSubtotal);
-                CheckCreditLimit(db, tx, customer, newSubtotal - o.Subtotal, 0m);
+                // Only the customer's own changes are held to the limit (no payment can be waiting on an order they may change);
+                // the office decides for itself.
+                if (customerId.HasValue) CheckCreditLimit(db, tx, customer, newSubtotal - o.Subtotal, 0m);
                 db.Execute(@"UPDATE dbo.book_orders SET subtotal = @newSubtotal, credit_applied = @credit, fulfilment = @fulfilment,
                                     delivery_address = @address, edit_count = edit_count + 1, updated_at = SYSDATETIMEOFFSET(), updated_by = @actorId
                              WHERE id = @Id",

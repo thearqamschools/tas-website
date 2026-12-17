@@ -13,6 +13,7 @@
             <p class="books-me-meta">@c.CustomerLabel &middot; @Mobile.Format(c.Mobile)@if (!string.IsNullOrEmpty(c.CampusName)) { <text> &middot; @c.CampusName</text> }</p>
             @if (!string.IsNullOrWhiteSpace(c.Address)) { <p class="books-me-meta">@c.Address</p> }
         </div>
+        @Html.Partial("~/Views/Books/_Credit.cshtml", c)
         <ul class="books-menu">
             <li><a href="/books/returns"><span>Return books</span>@if (open > 0) { <span class="books-count">@open open</span> }<span aria-hidden="true">&rsaquo;</span></a></li>
             <li><a href="/books/statement">Statement (PDF)<span aria-hidden="true">&rsaquo;</span></a></li>

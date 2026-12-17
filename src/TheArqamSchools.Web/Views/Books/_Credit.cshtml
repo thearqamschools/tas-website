@@ -1,0 +1,10 @@
+@model BookCustomer
+@using TheArqamSchools.Web.Helpers
+@*
+    The customer's credit (owner, 15 December 2026): money kept from returns or extra payments. It was shown only on the
+    order check screen; now the customer sees it on New order, Payments and More. It is taken off the next order by itself.
+*@
+@if (Model != null && Model.Credit > 0)
+{
+    <p class="books-credit">@Icons.Svg("check-circle", 20)<span>Your credit: <strong>@BookFormat.Money(Model.Credit)</strong>. It is taken off your next order automatically.</span></p>
+}

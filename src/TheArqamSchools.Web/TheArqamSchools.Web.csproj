@@ -242,6 +242,7 @@
     <Content Include="Views\Books\_PayOptions.cshtml" />
     <Content Include="Views\Books\Payments.cshtml" />
     <Content Include="Views\Books\Returns.cshtml" />
+    <Content Include="Views\Books\_Credit.cshtml" />
     <Content Include="Views\Books\_Who.cshtml" />
     <Content Include="Views\Admin\Books\_Tabs.cshtml" />
     <Content Include="Views\Admin\Books\ReturnNote.cshtml" />

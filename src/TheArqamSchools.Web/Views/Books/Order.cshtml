@@ -28,6 +28,7 @@
                 @if (s.Balance > 0) { <a class="btn btn-primary btn-sm" href="/books/payments">Pay</a> }
             </div>
         }
+        @if (editing == null && step == "form") { @Html.Partial("~/Views/Books/_Credit.cshtml", Model.Customer) }
         <h1 class="books-title">@title</h1>
         @if (Model.Errors != null && Model.Errors.Count > 0)
         {

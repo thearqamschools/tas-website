@@ -1654,6 +1654,9 @@ body:has(.books) .wa-float { display: none; }
 .books-recent-amt { flex: none; font-weight: 700; white-space: nowrap; }
 .books-recent-amt.is-minus { color: var(--success); }
 /* More. */
+.books-credit { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 8px; padding: 10px 14px; border-radius: 14px; background: #ecfdf5; color: var(--success); font-size: .9375rem; line-height: 1.4; }
+.books-credit svg { flex: none; margin-top: 1px; }
+.books-credit strong { color: var(--success); }
 .books-me { margin: 0 0 8px; padding: 14px 16px; border-radius: 14px; background: #eef0f9; }
 .books-me p { margin: 0; }
 .books-me-name { font-weight: 700; font-size: 1.0625rem; }
