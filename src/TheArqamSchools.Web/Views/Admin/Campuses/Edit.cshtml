@@ -115,7 +115,16 @@
             </div>
         </div>
         @Text("AdmissionNote", "Admission note (optional)", f.AdmissionNote, "A short line shown with the admission status. Use only confirmed dates.", max: 200)
-        @Text("SortOrder", "Order in lists", f.SortOrder.ToString(), "Smaller numbers are shown first within a city.", type: "number", max: 6)
+        <div class="admin-field">
+            <label for="HeadOffice">Head office</label>
+            <select id="HeadOffice" name="HeadOffice" aria-describedby="HeadOffice-hint" @ro>
+                <option value="" @(string.IsNullOrEmpty(f.HeadOffice) ? "selected" : null)>Not set</option>
+                @foreach (var o in TheArqamSchools.Web.Data.CampusRepository.HeadOfficeNames) { <option value="@o.Key" @(o.Key == f.HeadOffice ? "selected" : null)>@o.Value</option> }
+            </select>
+            <p class="admin-hint" id="HeadOffice-hint">The office that runs this campus. Visitors can list a head office's campuses on the Campuses page.</p>
+            @Html.ValidationMessage("HeadOffice", null, new { @class = "admin-field-error" })
+        </div>
+        @Text("SortOrder", "Order in lists", f.SortOrder.ToString(), "Smaller numbers are shown first within a city, and in a head office's list.", type: "number", max: 6)
         @if (Model.CanPublish)
         {
             <div class="admin-check">

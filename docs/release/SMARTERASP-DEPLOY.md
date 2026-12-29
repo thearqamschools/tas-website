@@ -223,3 +223,14 @@ admin inbox, campus and page editing, on a phone and a computer.
   search on every page, Today work lists, Orders quick filters, order page with one next-step button and More menu).
   `/`, `/campuses`, `/books`, `/about`, `/admin/login` answered 200; `/books/order` and `/admin/books` send signed-out
   visitors to sign in.
+- 29 December 2026: `29_lahore_office_campuses` ran through `deploy/smarterasp-db` (Lahore office campus list: 80 new
+  campuses added, 60 existing ones marked as Lahore Head Office with the list's phones and, where different, addresses;
+  `branches.head_office` column; archives `branches_20261229`, `cities_20261229`). The site (commit 8fa0e2f: Head office
+  filter and "Its campuses" button on Campuses, Head office field in the admin campus form) went up straight after it.
+  The upload stopped twice on an FTP 550 for `bin/roslyn` files (compiler still running on the server); the third run,
+  a few minutes later, worked. `/`, `/campuses`, `/campuses?office=lahore` (139 campuses), `/about`, `/books`,
+  `/admin/login` answered 200; no sideways scrolling at 390 / 768 / 1024 / 1440 px.
+- 29 December 2026 (later): `30_lahore_campus_corrections` ran through `deploy/smarterasp-db` (owner's corrections: list
+  serials 12, 32, 45 hidden; Lahore office campuses show only landlines from the list's "Phone Office" column, no mobile
+  or WhatsApp; "Al-Qalam Campus"; archive `branches_20261229b`). No site upload needed. `/campuses?office=lahore` shows
+  136 campuses, 105 of them without a number; no `tel:03` or WhatsApp links on them.

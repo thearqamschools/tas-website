@@ -32,6 +32,8 @@ namespace TheArqamSchools.Web.Models
         public string CitySlug { get; set; }
         public string DistrictName { get; set; }
         public string DistrictSlug { get; set; }
+        /// <summary>Which head office runs the campus: "lahore", "faisalabad" or null (Database/29).</summary>
+        public string HeadOffice { get; set; }
         public string CoverBucket { get; set; }
         public string CoverPath { get; set; }
         public string CoverAlt { get; set; }

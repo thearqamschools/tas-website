@@ -19,6 +19,7 @@ on:
       - claude/release-prep-combined
       - claude/urdu-roman-english-kiukjf
       - claude/project-thread-i9bdic
+      - claude/project-thread-rf5m13
   # Lets someone start it by hand later, but only once this file is on main.
   workflow_dispatch:
 
