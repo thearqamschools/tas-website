@@ -44,7 +44,7 @@ namespace TheArqamSchools.Web.Data
                 return db.QuerySingleOrDefault<CampusEditForm>(
                     @"SELECT id, city_id, name, slug, code, area, address_line, phone, phone_alt, whatsapp, email, timings,
                              google_maps_url, latitude, longitude, overview, principal_name, principal_title, principal_message,
-                             status, admission_status, admission_note, is_published, sort_order,
+                             status, admission_status, admission_note, is_published, sort_order, head_office,
                              CASE WHEN archived_at IS NULL THEN CAST(0 AS BIT) ELSE CAST(1 AS BIT) END AS is_archived
                       FROM dbo.branches WHERE id = @id AND deleted_at IS NULL", new { id });
         }
@@ -108,7 +108,7 @@ namespace TheArqamSchools.Web.Data
                     before = db.QuerySingle<CampusEditForm>(
                         @"SELECT id, city_id, name, slug, code, area, address_line, phone, phone_alt, whatsapp, email, timings,
                                  google_maps_url, latitude, longitude, overview, principal_name, principal_title, principal_message,
-                                 status, admission_status, admission_note, is_published, sort_order
+                                 status, admission_status, admission_note, is_published, sort_order, head_office
                           FROM dbo.branches WITH (UPDLOCK) WHERE id = @Id", new { f.Id }, tx);
                     if (!canPublish) f.IsPublished = before.IsPublished;
                 }
@@ -121,7 +121,7 @@ namespace TheArqamSchools.Web.Data
                         overview = @Overview, principal_name = @PrincipalName, principal_title = @PrincipalTitle,
                         principal_message = @PrincipalMessage, status = @Status, admission_status = @AdmissionStatus,
                         is_admission_open = CASE WHEN @AdmissionStatus = N'open' THEN 1 ELSE 0 END,
-                        admission_note = @AdmissionNote, sort_order = @SortOrder,
+                        admission_note = @AdmissionNote, sort_order = @SortOrder, head_office = @HeadOffice,
                         is_published = @IsPublished,
                         published_at = CASE WHEN @IsPublished = 1 AND is_published = 0 THEN SYSDATETIMEOFFSET() ELSE published_at END,
                         updated_at = SYSDATETIMEOFFSET(), updated_by = @actorId
@@ -130,7 +130,7 @@ namespace TheArqamSchools.Web.Data
                     {
                         f.Id, f.CityId, f.Name, f.Slug, f.Code, f.Area, areaSlug, f.AddressLine, f.Phone, f.PhoneAlt, f.Whatsapp,
                         f.Email, f.Timings, f.GoogleMapsUrl, f.Latitude, f.Longitude, f.Overview, f.PrincipalName, f.PrincipalTitle,
-                        f.PrincipalMessage, f.Status, f.AdmissionStatus, f.AdmissionNote, f.SortOrder, f.IsPublished, actorId
+                        f.PrincipalMessage, f.Status, f.AdmissionStatus, f.AdmissionNote, f.SortOrder, f.HeadOffice, f.IsPublished, actorId
                     }, tx);
 
                 AuditLog.Write(db, tx, actorId, isNew ? "insert" : "update", "branches", f.Id.ToString(), Changes(before, f));

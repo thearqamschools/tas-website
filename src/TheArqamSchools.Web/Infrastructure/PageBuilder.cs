@@ -73,24 +73,28 @@ namespace TheArqamSchools.Web.Infrastructure
                 // Search terms are read without ASP.NET request validation: they are cleaned here,
                 // passed to SQL as parameters and HTML-encoded on output, so "<" in a search is harmless.
                 var qs = request != null ? request.Unvalidated.QueryString : new System.Collections.Specialized.NameValueCollection();
-                model.Directory = Directory(qs["q"], qs["city"], qs["district"]);
+                model.Directory = Directory(qs["q"], qs["city"], qs["district"], qs["office"]);
             }
             return model;
         }
 
-        public static CampusDirectoryViewModel Directory(string q, string city, string district)
+        public static CampusDirectoryViewModel Directory(string q, string city, string district, string office = null)
         {
             q = Clean(q, 100);
             city = Slug(city);
             district = Slug(district);
+            office = Slug(office);
+            if (office != null && !CampusRepository.HeadOfficeNames.ContainsKey(office)) office = null;
             return new CampusDirectoryViewModel
             {
                 Query = q,
                 City = city,
                 District = district,
-                Results = CampusRepository.Search(q, city, district),
+                Office = office,
+                Results = CampusRepository.Search(q, city, district, office),
                 Cities = CampusRepository.Cities(),
                 Districts = CampusRepository.Districts(),
+                Offices = CampusRepository.HeadOffices(),
                 TotalPublished = CampusRepository.CountPublished(),
             };
         }

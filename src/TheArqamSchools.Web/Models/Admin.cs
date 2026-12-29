@@ -331,6 +331,8 @@ namespace TheArqamSchools.Web.Models
         [StringLength(200)] public string AdmissionNote { get; set; }
         public bool IsPublished { get; set; }
         [Range(0, 100000)] public int SortOrder { get; set; }
+        /// <summary>"lahore", "faisalabad" or null: which head office runs the campus (Database/29).</summary>
+        public string HeadOffice { get; set; }
         public bool IsArchived { get; set; }
     }
 

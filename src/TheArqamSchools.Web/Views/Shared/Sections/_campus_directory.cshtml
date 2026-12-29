@@ -16,14 +16,15 @@
             @* Head offices first (owner's request, 21 November 2026); the full campus list follows, where they may appear again. *@
             var offices = new[]
             {
-                new { City = "Faisalabad", Address = "Sanora Colony, Samanabad, Faisalabad", Phones = new[] { "041-2660265", "041-2406479" }, Mobile = "0339-2406479", WhatsApp = "0339-2406479" },
-                new { City = "Lahore", Address = "163-Tufail Block, Canal Bank Housing Scheme, Lahore 54000", Phones = new[] { "042-36520008" }, Mobile = "0331-1304001", WhatsApp = "0331-1304001" }
+                new { Key = "faisalabad", City = "Faisalabad", Address = "Sanora Colony, Samanabad, Faisalabad", Phones = new[] { "041-2660265", "041-2406479" }, Mobile = "0339-2406479", WhatsApp = "0339-2406479" },
+                new { Key = "lahore", City = "Lahore", Address = "163-Tufail Block, Canal Bank Housing Scheme, Lahore 54000", Phones = new[] { "042-36520008" }, Mobile = "0331-1304001", WhatsApp = "0331-1304001" }
             };
             <div class="head-offices" aria-labelledby="ho-h">
                 <h3 class="h3" id="ho-h">Head Offices</h3>
                 <ul class="campus-grid head-office-grid">
                     @foreach (var o in offices)
                     {
+                        var officeCampuses = vm.Offices == null ? null : vm.Offices.FirstOrDefault(x => x.Slug == o.Key);
                         <li>
                             <article class="campus-card head-office-card">
                                 <div class="campus-card-head">
@@ -46,6 +47,10 @@
                                         <a class="btn btn-outline btn-sm" href="@Contact.TelUrl(o.Mobile)">@Icons.Svg("phone", 16) Call mobile</a>
                                     }
                                     <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=@Url.Encode("The Arqam Schools Head Office, " + o.Address)" target="_blank" rel="noopener">@Icons.Svg("map-pin", 16) Map<span class="sr-only"> (opens in a new tab)</span></a>
+                                    @if (officeCampuses != null && officeCampuses.Count > 0)
+                                    {
+                                        <a class="btn btn-outline btn-sm" href="/campuses?office=@o.Key#find">@Icons.Svg("search", 16) Its campuses (@officeCampuses.Count)<span class="sr-only">: Head Office, @o.City</span></a>
+                                    }
                                 </div>
                             </article>
                         </li>
@@ -54,7 +59,7 @@
                 <h3 class="h3 head-offices-next">All campuses</h3>
             </div>
         }
-        <form class="finder@(cityLocked ? " finder-locked" : "")" method="get" action="@(action)#find" role="search" aria-label="Find a campus">
+        <form class="finder@(cityLocked ? " finder-locked" : (vm.Offices != null && vm.Offices.Count > 0 ? " finder-office" : ""))" method="get" action="@(action)#find" role="search" aria-label="Find a campus">
             <div class="field finder-q">
                 <label for="cf-q">Campus name, area or address</label>
                 <div class="input-icon">
@@ -74,6 +79,19 @@
                         }
                     </select>
                 </div>
+                if (vm.Offices != null && vm.Offices.Count > 0)
+                {
+                    <div class="field">
+                        <label for="cf-office">Head office</label>
+                        <select id="cf-office" name="office">
+                            <option value="">All head offices</option>
+                            @foreach (var o in vm.Offices)
+                            {
+                                <option value="@o.Slug" @(vm.Office == o.Slug ? "selected" : "")>@o.Name (@o.Count)</option>
+                            }
+                        </select>
+                    </div>
+                }
                 <div class="field">
                     <label for="cf-district">District</label>
                     <select id="cf-district" name="district">

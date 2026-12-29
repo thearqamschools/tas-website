@@ -184,11 +184,14 @@ namespace TheArqamSchools.Web.Models
         public string Query { get; set; }
         public string City { get; set; }
         public string District { get; set; }
+        /// <summary>Head office filter ("lahore" or "faisalabad"), or null for all campuses.</summary>
+        public string Office { get; set; }
         public IList<Campus> Results { get; set; }
         public IList<FilterOption> Cities { get; set; }
         public IList<FilterOption> Districts { get; set; }
+        public IList<FilterOption> Offices { get; set; }
         public int TotalPublished { get; set; }
-        public bool IsFiltered { get { return !string.IsNullOrEmpty(Query) || !string.IsNullOrEmpty(City) || !string.IsNullOrEmpty(District); } }
+        public bool IsFiltered { get { return !string.IsNullOrEmpty(Query) || !string.IsNullOrEmpty(City) || !string.IsNullOrEmpty(District) || !string.IsNullOrEmpty(Office); } }
         /// <summary>Set on /campuses/{city}: the form posts back to the city page.</summary>
         public string FormAction { get; set; }
     }

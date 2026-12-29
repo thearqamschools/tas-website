@@ -610,6 +610,9 @@ ul.check-list { margin-top: 14px; }
 }
 @media (min-width: 64rem) { .finder { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; } .finder-q { grid-column: auto; } }
 /* City page (city locked): no selects, so the search field and the button share the row. */
+/* With the "Head office" filter (Database/29) the finder has three lists. */
+@media (min-width: 40rem) { .finder.finder-office { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; } }
+@media (min-width: 64rem) { .finder.finder-office { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto; } }
 @media (min-width: 40rem) { .finder.finder-locked { grid-template-columns: minmax(0, 1fr) auto; } .finder-locked .finder-q { grid-column: auto; } }
 .results-count { margin: 24px 0 16px; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.5; }
 

@@ -45,6 +45,8 @@ tools/compile-check/      Mono C# compile check with stub MVC/Dapper types (does
   `Views/Pages/Show.cshtml` renders known types with `Views/Shared/Sections/_<type>.cshtml` and
   silently skips unknown types. A new section type needs both the partial and an entry in the
   `known` set in `Show.cshtml`.
+- Campuses have a `head_office` (`lahore`, `faisalabad` or NULL; Database/29). `/campuses?office=lahore` lists a head
+  office's campuses in its own list order (`sort_order`); the head office cards link there.
 - Menus come from `navigation_items`; an item shows a dropdown only when it has visible children.
 - Site-wide settings are JSON values in `dbo.site_settings` (`is_public = 1`), read through
   `SiteSettingsRepository`.

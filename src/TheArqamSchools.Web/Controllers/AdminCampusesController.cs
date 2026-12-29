@@ -90,6 +90,9 @@ namespace TheArqamSchools.Web.Controllers
                 ModelState.AddModelError("Status", "Please choose a status.");
             if (!CampusAdminRepository.AdmissionStatuses.Contains(form.AdmissionStatus))
                 ModelState.AddModelError("AdmissionStatus", "Please choose an admission status.");
+            if (string.IsNullOrWhiteSpace(form.HeadOffice)) form.HeadOffice = null;
+            else if (!CampusRepository.HeadOfficeNames.ContainsKey(form.HeadOffice))
+                ModelState.AddModelError("HeadOffice", "Please choose a head office from the list.");
 
             var cities = CampusAdminRepository.Cities();
             if (form.CityId == Guid.Empty && string.IsNullOrEmpty(form.NewCityName))
