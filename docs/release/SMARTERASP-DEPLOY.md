@@ -230,3 +230,7 @@ admin inbox, campus and page editing, on a phone and a computer.
   The upload stopped twice on an FTP 550 for `bin/roslyn` files (compiler still running on the server); the third run,
   a few minutes later, worked. `/`, `/campuses`, `/campuses?office=lahore` (139 campuses), `/about`, `/books`,
   `/admin/login` answered 200; no sideways scrolling at 390 / 768 / 1024 / 1440 px.
+- 29 December 2026 (later): `30_lahore_campus_corrections` ran through `deploy/smarterasp-db` (owner's corrections: list
+  serials 12, 32, 45 hidden; Lahore office campuses show only landlines from the list's "Phone Office" column, no mobile
+  or WhatsApp; "Al-Qalam Campus"; archive `branches_20261229b`). No site upload needed. `/campuses?office=lahore` shows
+  136 campuses, 105 of them without a number; no `tel:03` or WhatsApp links on them.
