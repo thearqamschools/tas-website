@@ -234,3 +234,6 @@ admin inbox, campus and page editing, on a phone and a computer.
   serials 12, 32, 45 hidden; Lahore office campuses show only landlines from the list's "Phone Office" column, no mobile
   or WhatsApp; "Al-Qalam Campus"; archive `branches_20261229b`). No site upload needed. `/campuses?office=lahore` shows
   136 campuses, 105 of them without a number; no `tel:03` or WhatsApp links on them.
+- 31 December 2026: `31_delete_three_lahore_campuses` ran through `deploy/smarterasp-db` (owner: delete the three
+  campuses hidden by 30 — Mughalpura, Warburton, Misali; `deleted_at` set, rows copied to `archive.branches_20261231`).
+  No site upload needed.
